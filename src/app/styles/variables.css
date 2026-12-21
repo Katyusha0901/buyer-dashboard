@@ -1,0 +1,42 @@
+:root {
+  --demo: #202b41;
+  --demo-control: #303f5d;
+  --demo-text: #dce6fa;
+  --demo-border: #526383;
+  --primary: #2859d9;
+  --primary-hover: #204ac0;
+  --primary-soft: #eaf1ff;
+  --success: #18815c;
+  --success-text: #146e4e;
+  --success-soft: #e9f7f1;
+  --waiting: #b7791f;
+  --waiting-text: #855312;
+  --waiting-soft: #fff3d9;
+  --waiting-row: #fff9ee;
+  --background: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #182438;
+  --muted: #56647a;
+  --line: #e1e6ef;
+  --track: #e3ebfb;
+  --dim: #abb7cb;
+  --overlay: rgb(17 32 57 / 38%);
+  --s1: 8px;
+  --s2: 12px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --radius: 16px;
+  --control-radius: 10px;
+  --control: 44px;
+  --pad: var(--s4);
+  --gap: var(--s4);
+  --border: 1px solid var(--line);
+}
+
+@media (max-width: 1140px) {
+  :root {
+    --pad: var(--s3);
+    --gap: var(--s3);
+  }
+}

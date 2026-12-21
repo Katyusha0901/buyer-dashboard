@@ -1,0 +1,55 @@
+.header {
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  width: min(1320px, 94%);
+  min-height: 72px;
+  margin-inline: auto;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.logo {
+  height: auto;
+}
+
+.caption {
+  margin-left: var(--s1);
+  padding-left: var(--s3);
+  border-left: var(--border);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+@media (max-width: 620px) {
+  .brand {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    row-gap: 0;
+    width: calc(100% - 24px);
+    min-height: 64px;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .logo {
+    grid-row: span 2;
+    width: 28px;
+  }
+
+  .caption {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+}
