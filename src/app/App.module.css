@@ -13,6 +13,53 @@
   padding-block: var(--s4) var(--s5);
 }
 
+.overview {
+  padding: var(--pad);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+}
+
+.stage {
+  padding: 6px var(--s2);
+  color: var(--primary-hover);
+  background: var(--primary-soft);
+  border-radius: var(--control-radius);
+  font-weight: 600;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s4);
+  border-top: var(--border);
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+}
+
+.metrics dt {
+  color: var(--muted);
+}
+
+.metrics dd {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+@media (max-width: 1000px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .title {
   font-size: 24px;
   line-height: 1.25;
@@ -50,6 +97,17 @@
 
   .main {
     padding-top: var(--s3);
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: var(--s3);
+    margin-top: var(--s3);
+    padding-top: var(--s3);
+  }
+
+  .metrics dd {
+    font-size: 20px;
   }
 
   .brand {

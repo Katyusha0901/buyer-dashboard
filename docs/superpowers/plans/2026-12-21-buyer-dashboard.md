@@ -42,7 +42,7 @@
 | `src/modules/order/{types,index}.ts`, `constants/orderStatuses.ts` внутри модуля | Модели, публичные экспорты, последовательность этапов и сообщения |
 | `src/modules/order/api/orderApi.ts`, `hooks/useOrder.ts`, `utils/calculateOrderSummary.ts` внутри модуля | Получение, проверка, повторная загрузка и расчёты |
 | `src/modules/order/components/` | OrderHeader, PayerDetails, OrderProgress, OrderSummary, InvoiceDownload, OrderItems, OrderItem, OrderSkeleton |
-| `src/modules/demo/{types,index}.ts`, `hooks/useScenario.ts`, `scenarios/{scenarioConfig,createOrderScenario}.ts`, `components/ScenarioSwitcher/` внутри модуля | Три снимка, выбор сценария и служебная панель предпросмотра |
+| `src/modules/demo/{types,index}.ts`, `scenarios/{scenarioConfig,createOrderScenario}.ts`, `components/ScenarioSwitcher/` внутри модуля | Настройки трёх сценариев, формирование снимков и управляемый из App переключатель |
 | `src/shared/utils/formatCurrency.ts`, `src/shared/ui/` | Форматирование рублей, Badge, Skeleton, ErrorState. Общая кнопка Button нужна при повторении оформления. Скачивание остаётся ссылкой |
 | `src/test/setup.ts`, `src/vite-env.d.ts` | Среда тестирования и типы Vite |
 | `public/data/order.json`, `public/materials/invoice-demo.pdf` | Неизменённые материалы, доступные в dev и production |
@@ -114,16 +114,18 @@
 
 ### 4. Изолированные сценарии и переходы между этапами
 
-**Создать** `demo/types.ts`, `demo/index.ts`, `demo/scenarios/scenarioConfig.ts`, `demo/scenarios/createOrderScenario.ts`, `demo/scenarios/createOrderScenario.test.ts`, `demo/hooks/useScenario.ts`, `demo/components/ScenarioSwitcher/`, `order/constants/orderStatuses.ts`. Обновить App и его тесты.
+[Спецификация четвёртого этапа](../specs/2026-12-21-stage-4-demo-scenarios-design.md)
 
-**Контракты.** `ScenarioId` принимает received, matching, partial. `ProcessingStage` дополнительно содержит complete. `useScenario()` возвращает scenario и setScenario. `createOrderScenario(source: OrderDto, scenario: ScenarioId): Order` строит снимок. `ScenarioSwitcher` получает value и onChange. Пропсы управления шириной добавляются на этапе 7.
+**Создать** `demo/types.ts`, `demo/index.ts`, `demo/scenarios/scenarioConfig.ts`, `demo/scenarios/createOrderScenario.ts`, `demo/scenarios/createOrderScenario.test.ts`, `demo/components/ScenarioSwitcher/`, `order/constants/orderStatuses.ts`. Обновить `order/index.ts`, `App.tsx`, `App.module.css` и `App.test.tsx`.
 
-- [ ] В тестах прогнать неизменяемый DTO через partial → received → matching → partial. Проверить все значения из матрицы спецификации, включая 5 473 400 копеек в середине. Убедиться, что исходный массив, реквизиты и файл сохранились.
-- [ ] Проверить отсутствие названий поставщика, артикула, цены, суммы и срока у каждой скрытой строки. Сохранять id, клиентское название, количество и единицу. У первых двух сценариев invoice и paymentStatus равны null.
-- [ ] Запустить `npm test -- createOrderScenario App.test.tsx` и подтвердить отсутствие ожидаемого поведения.
-- [ ] Реализовать снимки. В received все строки ожидают подбора. В matching сохранить предложение только в первых 40% исходных строк с округлением вниз. В partial использовать исходные позиции и документ. Не придумывать предложения для исходных pending. Доступность PDF задавать наличием учебного документа в снимке, не сравнением процента или суммы с константой.
-- [ ] В order описать четыре этапа, их подписи и подсказки из эталона. В demo хранить три названия сценариев и начальное значение partial. Разделить «Идёт подбор товаров» в выборе демо и «Подбор товаров начат» в этапах.
-- [ ] Подключить в App контролируемый выбор сценария. После успешной загрузки построить Order, затем сводку по его items. Проверить, что переключение не вызывает fetch повторно. Повторить тесты.
+**Контракты.** `ScenarioId` принимает received, matching, partial. `ProcessingStage` дополнительно содержит complete. Выбор хранится в `App.tsx` через `useState<ScenarioId>` с начальным значением из конфигурации демо. `createOrderScenario(source: OrderDto, scenario: ScenarioId): Order` строит снимок. `ScenarioSwitcher` получает value и onChange. Пропсы управления шириной добавляются на этапе 7.
+
+- [x] В тестах прогнать неизменяемый DTO через partial → received → matching → partial. Проверить все значения из матрицы спецификации, включая 5 473 400 копеек в середине. Убедиться, что исходный массив, реквизиты и файл сохранились.
+- [x] Проверить очистку названия поставщика, артикула, цены, суммы и срока при переводе в ожидание. Сохранять id, клиентское название, количество и единицу. У первых двух сценариев invoice и paymentStatus равны null. Проверить округление границы 40% и исходную pending внутри диапазона. В App проверить начальный выбор, смену показателей и отсутствие повторной загрузки.
+- [x] Запустить `npm test -- createOrderScenario App.test.tsx` и подтвердить отсутствие ожидаемого поведения.
+- [x] Реализовать снимки. В received все строки ожидают подбора. В matching сохранить предложение только в первых 40% исходных строк с округлением вниз. В partial использовать исходные позиции и документ. Не придумывать предложения для исходных pending. Доступность PDF задавать наличием учебного документа в снимке, не сравнением процента или суммы с константой.
+- [x] В order описать четыре этапа, их подписи и подсказки из эталона. В demo хранить три названия сценариев и начальное значение partial. Разделить «Идёт подбор товаров» в выборе демо и «Подбор товаров начат» в этапах.
+- [x] Подключить в App управляемый нативный select в тёмной полосе демо. При рендере после успешной загрузки построить Order из исходного DTO, затем сводку по его items. Временно вывести номер, этап, количество подобранных и ожидающих позиций, процент и сумму. Повторить тесты и проверить сценарии в браузере, включая отсутствие новых запросов при смене выбора и возврат к partial после обновления страницы.
 
 **Контрольная точка** — `Derive three demo scenarios without mutating the source order`.
 

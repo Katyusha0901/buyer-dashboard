@@ -23,6 +23,7 @@ test('показывает ошибку загрузки и открывает �
   expect(header.getByText('Кабинет покупателя')).toBeVisible()
   const main = within(screen.getByRole('main'))
   expect(main.getByRole('status')).toHaveTextContent('Загружаем заявку')
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   expect(main.queryByText(/Заявка №|₽/)).not.toBeInTheDocument()
   expect(main.queryByRole('link')).not.toBeInTheDocument()
 
@@ -30,6 +31,7 @@ test('показывает ошибку загрузки и открывает �
   expect(alert).toHaveTextContent('Не удалось загрузить заявку')
   expect(alert).toHaveTextContent('Попробуйте загрузить данные ещё раз.')
   expect(alert).not.toHaveTextContent('Network failure')
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   expect(main.queryByText(/Заявка №|₽/)).not.toBeInTheDocument()
   expect(main.queryByRole('link')).not.toBeInTheDocument()
   expect(request).toHaveBeenCalledTimes(1)
@@ -41,6 +43,41 @@ test('показывает ошибку загрузки и открывает �
 
   respond(Response.json({ ...order, number: '00742' }))
   expect(await main.findByRole('heading', { name: 'Заявка № 00742' })).toBeVisible()
+  expect(screen.getByRole('combobox')).toHaveDisplayValue('Частичное предложение готово')
   expect(main.queryByRole('status')).not.toBeInTheDocument()
   expect(request).toHaveBeenCalledTimes(2)
+})
+
+test('переключает три сценария по уже загруженной заявке', async () => {
+  const user = userEvent.setup()
+  const request = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json(order))
+  vi.stubGlobal('fetch', request)
+
+  render(<App />)
+
+  const picker = await screen.findByRole('combobox', { name: 'Демонстрационный сценарий' })
+  const main = within(screen.getByRole('main'))
+  expect(within(picker).getAllByRole('option')).toHaveLength(3)
+  expect(picker).toHaveDisplayValue('Частичное предложение готово')
+  expect(main.getByText('Частичное предложение готово')).toBeVisible()
+  expect(main.getByText('9 из 10')).toBeVisible()
+  expect(main.getByText('131 786 ₽')).toBeVisible()
+
+  await user.selectOptions(picker, 'Заявка получена')
+  expect(main.getByText('Заявка получена')).toBeVisible()
+  expect(main.getByText('0 из 10')).toBeVisible()
+  expect(main.getByText('Ещё не рассчитана')).toBeVisible()
+  expect(main.queryByText(/₽/)).not.toBeInTheDocument()
+
+  await user.selectOptions(picker, 'Идёт подбор товаров')
+  expect(main.getByText('Подбор товаров начат')).toBeVisible()
+  expect(main.getByText('4 из 10')).toBeVisible()
+  expect(main.getByText('6')).toBeVisible()
+  expect(main.getByText('40%')).toBeVisible()
+  expect(main.getByText('54 734 ₽')).toBeVisible()
+
+  await user.selectOptions(picker, 'Частичное предложение готово')
+  expect(main.getByText('9 из 10')).toBeVisible()
+  expect(main.getByText('131 786 ₽')).toBeVisible()
+  expect(request).toHaveBeenCalledTimes(1)
 })
