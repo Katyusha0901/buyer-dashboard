@@ -1,0 +1,118 @@
+.header {
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+
+.content,
+.brand,
+.company {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.content {
+  width: var(--content-width);
+  min-height: 72px;
+  margin-inline: auto;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.logo {
+  height: auto;
+}
+
+.caption {
+  color: var(--muted);
+  margin-left: var(--s1);
+  padding-left: var(--s3);
+  border-left: var(--border);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.company {
+  min-height: var(--control);
+  padding: 4px var(--s1);
+  margin-right: -8px;
+  gap: var(--s2);
+  font-weight: 600;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.company:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+.company > svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  aspect-ratio: 1;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 50%;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.short {
+  display: none;
+}
+
+@container cabinet (max-width: 720px) {
+  .content {
+    min-height: 64px;
+  }
+
+  .caption,
+  .name {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .logo {
+    width: 28px;
+  }
+
+  .company {
+    gap: var(--s1);
+    font-size: 13px;
+  }
+
+  .icon {
+    width: 30px;
+  }
+}
+
+@container cabinet (max-width: 375px) {
+  .icon {
+    display: none;
+  }
+}

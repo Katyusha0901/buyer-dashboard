@@ -1,0 +1,75 @@
+.invoice {
+  min-width: 236px;
+}
+
+.download,
+.note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.download {
+  min-height: 48px;
+  gap: var(--s2);
+  padding: var(--s2) var(--s4);
+  border-radius: var(--control-radius);
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download:hover {
+  background: var(--primary-hover);
+}
+
+.download span {
+  padding-left: var(--s2);
+  border-left: 1px solid var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+}
+
+.note {
+  gap: 6px;
+  margin-top: var(--s1);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.unavailable {
+  max-width: 246px;
+  padding: var(--s3);
+  background: var(--background);
+  border-radius: var(--control-radius);
+}
+
+.unavailable small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@container cabinet (max-width: 1140px) {
+  .invoice {
+    min-width: 214px;
+  }
+
+  .unavailable {
+    max-width: 200px;
+  }
+
+  .download {
+    padding-inline: var(--s3);
+  }
+}
+
+@container cabinet (max-width: 720px) {
+  .unavailable {
+    max-width: none;
+  }
+}

@@ -41,9 +41,10 @@
 | `src/app/styles/{variables,reset,global}.css` | Токены, сброс и базовая типографика |
 | `src/modules/order/{types,index}.ts`, `constants/orderStatuses.ts` внутри модуля | Модели, публичные экспорты, последовательность этапов и сообщения |
 | `src/modules/order/api/orderApi.ts`, `hooks/useOrder.ts`, `utils/calculateOrderSummary.ts` внутри модуля | Получение, проверка, повторная загрузка и расчёты |
+| `src/modules/order/hooks/useStickyPanel.ts`, `src/modules/order/utils/formatPendingCount.ts` | Проверка высоты панели и склонение количества оставшихся позиций |
 | `src/modules/order/components/` | OrderHeader, PayerDetails, OrderProgress, OrderSummary, InvoiceDownload, OrderItems, OrderItem, OrderSkeleton |
 | `src/modules/demo/{types,index}.ts`, `scenarios/{scenarioConfig,createOrderScenario}.ts`, `components/ScenarioSwitcher/` внутри модуля | Настройки трёх сценариев, формирование снимков и управляемый из App переключатель |
-| `src/shared/utils/formatCurrency.ts`, `src/shared/ui/` | Форматирование рублей, Badge, Skeleton, ErrorState. Общая кнопка Button нужна при повторении оформления. Скачивание остаётся ссылкой |
+| `src/shared/utils/formatCurrency.ts`, `src/shared/ui/` | Форматирование рублей, Skeleton, ErrorState. Общая кнопка Button нужна при повторении оформления. Скачивание остаётся ссылкой |
 | `src/test/setup.ts`, `src/vite-env.d.ts` | Среда тестирования и типы Vite |
 | `public/data/order.json`, `public/materials/invoice-demo.pdf` | Неизменённые материалы, доступные в dev и production |
 | `README.md`, `docs/design/`, `docs/superpowers/` | Запуск, проверка, публикация, визуальный эталон и проектные решения |
@@ -131,23 +132,25 @@
 
 ### 5. Шапка, панель заявки и доступный счёт
 
-**Создать** `order/components/OrderHeader/`, `PayerDetails/`, `OrderProgress/`, `OrderSummary/`, `InvoiceDownload/` в том же каталоге, `shared/ui/Badge/`. Тесты рядом с компонентами — `PayerDetails.test.tsx`, `OrderProgress.test.tsx`, `OrderSummary.test.tsx`, `InvoiceDownload.test.tsx`. Обновить `order/index.ts`, App и его сетку.
+[Спецификация пятого этапа](../specs/2026-12-21-stage-5-buyer-dashboard-design.md)
+
+**Создать** `order/components/OrderHeader/`, `PayerDetails/`, `OrderProgress/`, `OrderSummary/`, `InvoiceDownload/` в том же каталоге, `order/hooks/useStickyPanel.ts` и `order/utils/formatPendingCount.ts`. Тесты рядом с компонентами и утилитой — `PayerDetails.test.tsx`, `OrderProgress.test.tsx`, `OrderSummary.test.tsx`, `InvoiceDownload.test.tsx`, `formatPendingCount.test.ts`. Обновить `order/index.ts`, `App.tsx`, `App.module.css` и `App.test.tsx`. Удалить временную карточку этапа 4 и её стили.
 
 | Компонент | Вход и границы ответственности |
 | --- | --- |
-| OrderHeader, PayerDetails | payer из Order. Шапка управляет открытием реквизитов, диалог показывает данные и возвращает фокус |
+| OrderHeader, PayerDetails | Шапка принимает payer или null. Кнопка организации и нативный диалог доступны только при наличии плательщика. После закрытия фокус возвращается на кнопку |
 | OrderProgress | number, stage, summary. Показывает этапы, метрики и «Что дальше?». Не получает идентификатор демо |
-| OrderSummary | summary, paymentStatus, invoice. Формирует сводку по всей заявке и размещает InvoiceDownload |
+| OrderSummary | summary, paymentStatus, invoice. Показывает сводку по всей заявке, собственную метку оплаты и InvoiceDownload |
 | InvoiceDownload | invoice или null. Использует предоставленные url, filename и number. Формирует адрес PDF с учётом базового пути приложения. При null выводит «Счёт ещё не готов» без ссылки |
 
-- [ ] Задать проверки диалога, текущего этапа, доли подобранных строк и текста «Что дальше?» для всех трёх снимков. Только один элемент имеет `aria-current="step"`. У кольца доступное название «Доля подобранных позиций».
-- [ ] Проверить «Ещё не рассчитана» при null, корректные подписи включённых позиций для 4 и 9, статус «Счёт не оплачен» при unpaid. Проверить скачивание при независимой передаче документа и отсутствии статуса оплаты. Без документа ссылка отсутствует даже при известной сумме.
-- [ ] Запустить `npm test -- PayerDetails OrderProgress OrderSummary InvoiceDownload`. Увидеть ожидаемые падения по отсутствующим блокам.
-- [ ] Перенести шапку и диалог. Показать все реквизиты из JSON. Предусмотреть кнопку закрытия, Escape и возврат фокуса на кнопку организации. Проверить в браузере нативное поведение диалога.
-- [ ] Собрать сетку из спецификации. Реализовать белую панель, кольцо с долей позиций, склонение «Осталось подобрать 1 позицию / 6 позиций», этапы с Lucide и подсказку покупателю.
-- [ ] Проверять высоту панели при смене содержимого и размеров окна через ResizeObserver и обработчик resize с очисткой подписок. Включать sticky только при выполнении обоих условий из спецификации. На мобильном экране использовать обычный поток.
-- [ ] Оформить сумму и метку оплаты. Отдельно реализовать ссылку «Скачать счёт PDF» с атрибутом download, названием документа и видимым предупреждением об учебном назначении. Не показывать действие оплаты.
-- [ ] Повторить тесты. Сверить шапку, этапы и сумму с эталоном при ширине 1380 и 390 px. При уменьшении высоты окна убедиться, что нижняя подсказка остаётся доступной.
+- [x] Задать проверки диалога, текущего этапа, доли подобранных строк и текста «Что дальше?» для всех трёх снимков. Только один элемент имеет `aria-current="step"`. У кольца доступное название «Доля подобранных позиций».
+- [x] Проверить «Ещё не рассчитана» при null, корректные подписи включённых позиций для 4 и 9, статус «Счёт не оплачен» при unpaid. Проверить скачивание при независимой передаче документа и отсутствии статуса оплаты. Без документа ссылка отсутствует даже при известной сумме.
+- [x] Добавить проверки склонения и обновить тесты App под новую композицию. Запустить `npm test -- PayerDetails OrderProgress OrderSummary InvoiceDownload formatPendingCount App.test.tsx`. Подтвердить ожидаемое падение новых проверок.
+- [x] Перенести шапку и нативный `dialog`. Показать все реквизиты из JSON. Проверить в браузере закрытие кнопкой, Escape и нажатием на затемнение, возврат фокуса на кнопку организации.
+- [x] Собрать сетку с CSS Container Queries. Реализовать белую панель, кольцо через `conic-gradient`, склонение через `Intl.PluralRules`, этапы с Lucide и подсказку покупателю.
+- [x] В `useStickyPanel` проверять высоту панели через ResizeObserver и обработчик resize с очисткой подписок. Включать sticky от 1001 px по ширине области кабинета, если панель с запасом 32 px помещается в окно. Отступ сверху 16 px.
+- [x] Оформить сумму и метку оплаты внутри `OrderSummary`. Отдельно реализовать ссылку «Скачать счёт PDF» с атрибутом download, номером документа в подсказке и видимым предупреждением об учебном назначении. Не показывать действие оплаты.
+- [x] Повторить тесты. Сверить шапку, этапы и сумму с эталоном при ширине 1380 и 390 px, проверить переносы при 320 px. При уменьшении высоты окна убедиться, что нижняя подсказка остаётся доступной. Скачать и открыть PDF, проверить имя и SHA-256, повторить скачивание при размещении в подкаталоге.
 
 **Контрольная точка** — `Show buyer details, processing steps and the training invoice`.
 

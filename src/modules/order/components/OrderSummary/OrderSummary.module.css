@@ -1,0 +1,95 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gap);
+  align-items: center;
+  min-width: 0;
+  padding: var(--pad);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.heading h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.unpaid {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--s2);
+  color: var(--waiting-text);
+  background: var(--waiting-soft);
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.unpaid svg {
+  color: var(--waiting);
+}
+
+.amount,
+.empty {
+  margin-block: var(--s1);
+  font-size: 40px;
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+}
+
+.empty {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.description strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@container cabinet (max-width: 1140px) {
+  .amount {
+    font-size: 36px;
+  }
+}
+
+@container cabinet (max-width: 720px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container cabinet (max-width: 620px) {
+  .heading {
+    gap: var(--s1);
+    justify-content: space-between;
+  }
+
+  .heading h2 {
+    font-size: 14px;
+  }
+
+  .unpaid {
+    padding-inline: var(--s1);
+  }
+
+  .amount {
+    font-size: 34px;
+  }
+}

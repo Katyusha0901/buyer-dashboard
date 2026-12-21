@@ -1,135 +1,48 @@
-.header {
-  background: var(--surface);
-  border-bottom: var(--border);
+.cabinet {
+  container: cabinet / inline-size;
 }
 
-.brand,
+.page {
+  --content-width: min(1320px, 94%);
+}
+
 .main {
-  width: min(1320px, 94%);
+  width: var(--content-width);
   margin-inline: auto;
-}
-
-.main {
   padding-block: var(--s4) var(--s5);
 }
 
-.overview {
-  padding: var(--pad);
-  background: var(--surface);
-  border: var(--border);
-  border-radius: var(--radius);
-}
-
-.heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--s2) var(--s3);
-}
-
-.stage {
-  padding: 6px var(--s2);
-  color: var(--primary-hover);
-  background: var(--primary-soft);
-  border-radius: var(--control-radius);
-  font-weight: 600;
-}
-
-.metrics {
+.layout,
+.details {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s4);
-  border-top: var(--border);
-  margin-top: var(--s4);
-  padding-top: var(--s4);
+  align-items: start;
+  gap: var(--gap);
+  min-width: 0;
 }
 
-.metrics dt {
-  color: var(--muted);
+.layout {
+  grid-template-columns: minmax(300px, 25%) minmax(0, 1fr);
 }
 
-.metrics dd {
-  margin-top: 4px;
-  font-size: 22px;
-  font-weight: 650;
-}
-
-@media (max-width: 1000px) {
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
+@container cabinet (max-width: 1140px) {
+  .page {
+    --pad: var(--s3);
+    --gap: var(--s3);
   }
 }
 
-.title {
-  font-size: 24px;
-  line-height: 1.25;
-  letter-spacing: -0.6px;
+@container cabinet (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--s1);
-  min-height: 72px;
-  font-size: 23px;
-  font-weight: 750;
-  letter-spacing: -0.7px;
-}
-
-.logo {
-  height: auto;
-}
-
-.caption {
-  margin-left: var(--s1);
-  padding-left: var(--s3);
-  border-left: var(--border);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: normal;
-}
-
-@media (max-width: 620px) {
-  .brand,
-  .main {
-    width: calc(100% - 24px);
+@container cabinet (max-width: 620px) {
+  .page {
+    --content-width: calc(100% - 24px);
   }
 
   .main {
     padding-top: var(--s3);
-  }
-
-  .metrics {
-    grid-template-columns: 1fr;
-    gap: var(--s3);
-    margin-top: var(--s3);
-    padding-top: var(--s3);
-  }
-
-  .metrics dd {
-    font-size: 20px;
-  }
-
-  .brand {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-content: center;
-    row-gap: 0;
-    min-height: 64px;
-    font-size: 20px;
-    line-height: 1.25;
-  }
-
-  .logo {
-    grid-row: span 2;
-    width: 28px;
-  }
-
-  .caption {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    color: var(--muted);
-    font-size: 13px;
   }
 }
