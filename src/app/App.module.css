@@ -3,13 +3,27 @@
   border-bottom: var(--border);
 }
 
+.brand,
+.main {
+  width: min(1320px, 94%);
+  margin-inline: auto;
+}
+
+.main {
+  padding-block: var(--s4) var(--s5);
+}
+
+.title {
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: var(--s1);
-  width: min(1320px, 94%);
   min-height: 72px;
-  margin-inline: auto;
   font-size: 23px;
   font-weight: 750;
   letter-spacing: -0.7px;
@@ -29,12 +43,20 @@
 }
 
 @media (max-width: 620px) {
+  .brand,
+  .main {
+    width: calc(100% - 24px);
+  }
+
+  .main {
+    padding-top: var(--s3);
+  }
+
   .brand {
     display: grid;
     grid-template-columns: auto 1fr;
     align-content: center;
     row-gap: 0;
-    width: calc(100% - 24px);
     min-height: 64px;
     font-size: 20px;
     line-height: 1.25;

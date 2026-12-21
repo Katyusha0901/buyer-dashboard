@@ -1,0 +1,17 @@
+.skeleton {
+  display: block;
+  background: var(--line);
+  border-radius: var(--s1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: pulse 1.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.5;
+  }
+}

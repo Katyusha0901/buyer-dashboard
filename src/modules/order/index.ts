@@ -9,3 +9,5 @@ export type {
   ProcessingStage,
 } from './types'
 export { calculateOrderSummary } from './utils/calculateOrderSummary'
+export { useOrder } from './hooks/useOrder'
+export { OrderSkeleton } from './components/OrderSkeleton/OrderSkeleton'

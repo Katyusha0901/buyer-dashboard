@@ -1,0 +1,50 @@
+.card {
+  width: min(100%, 480px);
+  margin: clamp(0px, 8vh, 80px) auto 0;
+  padding: var(--s5) var(--pad);
+  text-align: center;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+  color: var(--waiting-text);
+  background: var(--waiting-soft);
+  border-radius: 50%;
+}
+
+.title {
+  margin-top: var(--s3);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: var(--s1);
+  color: var(--muted);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--control);
+  margin-top: var(--s4);
+  padding: 0 var(--s4);
+  color: var(--surface);
+  background: var(--primary);
+  border: none;
+  border-radius: var(--control-radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: var(--primary-hover);
+}
