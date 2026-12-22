@@ -1,5 +1,7 @@
 # СнабПро · Кабинет покупателя
 
+**[Открыть демо кабинета покупателя](https://katyusha0901.github.io/buyer-dashboard/)** · Без регистрации и входа
+
 Покупатель открывает заявку № 853933, чтобы сравнить свои позиции с предложением поставщика, узнать сроки отгрузки и скачать счёт. По умолчанию подобраны **9 из 10 позиций на 131 786 ₽**. Цена десятой пока неизвестна, поэтому итог может измениться.
 
 ## Как проверить кабинет
@@ -76,8 +78,6 @@ CSS Modules изолируют стили компонентов. Grid и Flexbo
 Сводка суммирует `lineTotalKopecks` всех подобранных строк до применения фильтра. Целые копейки позволяют складывать суммы без округления дробных рублей. Для показа `Intl.NumberFormat` форматирует рубли по правилам `ru-RU`. В исходной заявке 13 178 600 копеек дают 131 786 ₽. Позиция № 10 пока не входит ни в сумму, ни в счёт.
 
 ## Публикация на GitHub Pages
-
-После первого успешного запуска ожидаемый адрес кабинета — [https://katyusha0901.github.io/buyer-dashboard/](https://katyusha0901.github.io/buyer-dashboard/).
 
 1. В [настройках Pages репозитория](https://github.com/Katyusha0901/buyer-dashboard/settings/pages) откройте **Build and deployment → Source** и выберите **GitHub Actions**. [Инструкция GitHub по выбору источника](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 2. Убедитесь, что в коммит входят [workflow](.github/workflows/deploy.yml), [конфигурация Vite](vite.config.ts), исходники, `package-lock.json` и папка `public/`. Отправьте изменения в `main` командой `git push origin main`. Каталог `dist/` создаётся на сервере сборки.
