@@ -57,7 +57,7 @@
   border-top: var(--border);
 }
 
-@media (min-width: 1001px) {
+@container order-content (width >= 974px) {
   .layout {
     grid-template-columns: minmax(300px, 25%) minmax(0, 1fr);
   }
@@ -67,7 +67,7 @@
   }
 }
 
-@media (max-width: 620px) {
+@container order-content (width <= 600px) {
   .circle {
     width: 72px;
   }

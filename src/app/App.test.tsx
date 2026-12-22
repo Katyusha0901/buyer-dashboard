@@ -48,7 +48,7 @@ test('показывает ошибку загрузки и открывает �
   expect(request).toHaveBeenCalledTimes(2)
 })
 
-test('переключает три сценария по уже загруженной заявке', async () => {
+test('при смене сценария сбрасывает фильтр и восстанавливает предложения без нового запроса', async () => {
   const user = userEvent.setup()
   const request = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json(order))
   vi.stubGlobal('fetch', request)
@@ -57,7 +57,7 @@ test('переключает три сценария по уже загруже�
 
   const picker = await screen.findByRole('combobox', { name: 'Демонстрационный сценарий' })
   const main = within(screen.getByRole('main'))
-  expect(within(picker).getAllByRole('option')).toHaveLength(3)
+  const positions = () => within(main.getByRole('table', { name: 'Позиции заявки' }))
   expect(picker).toHaveDisplayValue('Частичное предложение готово')
   expect(screen.getByRole('banner')).toHaveTextContent('СнабПро')
   expect(main.getByRole('listitem', { current: 'step' })).toHaveTextContent(
@@ -68,15 +68,18 @@ test('переключает три сценария по уже загруже�
   expect(main.getByRole('link', { name: 'Скачать счёт PDF' })).toBeVisible()
   expect(main.getByText('Счёт не оплачен')).toBeVisible()
 
-  await user.selectOptions(picker, 'Заявка получена')
-  expect(main.getByRole('listitem', { current: 'step' })).toHaveTextContent('Заявка получена')
-  expect(main.queryByRole('link')).not.toBeInTheDocument()
-  expect(main.queryByText('Счёт не оплачен')).not.toBeInTheDocument()
-  expect(main.getByText('0 из 10')).toBeVisible()
-  expect(main.getByText('Ещё не рассчитана')).toBeVisible()
-  expect(main.queryByText(/₽/)).not.toBeInTheDocument()
+  await user.click(main.getByRole('button', { name: 'Ожидают 1' }))
+  expect(positions().getAllByRole('row')).toHaveLength(2)
+  expect(positions().getByRole('cell', { name: '10' })).toBeInTheDocument()
+  expect(main.getByText('131 786 ₽')).toBeVisible()
+  expect(main.getByRole('link', { name: 'Скачать счёт PDF' })).toBeVisible()
 
   await user.selectOptions(picker, 'Идёт подбор товаров')
+  expect(main.getByRole('button', { name: 'Все 10', pressed: true })).toBeVisible()
+  expect(positions().getAllByText('Подобрано')).toHaveLength(4)
+  expect(positions().getAllByText('Ожидает подбора')).toHaveLength(6)
+  expect(positions().queryByText('Арт. DEMO-009')).not.toBeInTheDocument()
+  expect(main.queryByText('Счёт не оплачен')).not.toBeInTheDocument()
   expect(main.getByRole('listitem', { current: 'step' })).toHaveTextContent('Подбор товаров начат')
   expect(main.getByText('4 из 10')).toBeVisible()
   expect(main.getByText('Осталось подобрать 6 позиций')).toBeVisible()
@@ -84,7 +87,23 @@ test('переключает три сценария по уже загруже�
   expect(main.getByText('40%')).toBeVisible()
   expect(main.getByText('54 734 ₽')).toBeVisible()
 
+  await user.selectOptions(picker, 'Заявка получена')
+  expect(main.getByRole('listitem', { current: 'step' })).toHaveTextContent('Заявка получена')
+  expect(main.queryByRole('link')).not.toBeInTheDocument()
+  expect(main.queryByText('Счёт не оплачен')).not.toBeInTheDocument()
+  expect(main.getByText('0 из 10')).toBeVisible()
+  expect(main.getByText('Ещё не рассчитана')).toBeVisible()
+  expect(main.queryByText(/₽|DEMO-/)).not.toBeInTheDocument()
+  expect(positions().getAllByText('Ожидает подбора')).toHaveLength(10)
+
+  await user.click(main.getByRole('button', { name: 'Подобраны 0' }))
+  expect(main.getByRole('status')).toHaveTextContent('Подобранных товаров пока нет')
   await user.selectOptions(picker, 'Частичное предложение готово')
+  expect(main.getByRole('button', { name: 'Все 10', pressed: true })).toBeVisible()
+  expect(positions().getAllByText('Подобрано')).toHaveLength(9)
+  expect(positions().getByText('Арт. DEMO-009')).toBeInTheDocument()
+  expect(positions().getByText('Ожидает подбора')).toBeInTheDocument()
+  expect(main.getByText('Счёт не оплачен')).toBeVisible()
   expect(main.getByRole('link', { name: 'Скачать счёт PDF' })).toBeVisible()
   expect(main.getByText('9 из 10')).toBeVisible()
   expect(main.getByText('131 786 ₽')).toBeVisible()

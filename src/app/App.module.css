@@ -7,6 +7,7 @@
 }
 
 .main {
+  container: order-content / inline-size;
   width: var(--content-width);
   margin-inline: auto;
   padding-block: var(--s4) var(--s5);
@@ -31,7 +32,8 @@
   }
 }
 
-@container cabinet (max-width: 1000px) {
+/* 300px для панели, 16px между колонками и 656px для таблицы с рамкой 2px. */
+@container order-content (width < 974px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
