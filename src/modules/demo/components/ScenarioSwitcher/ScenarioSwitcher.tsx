@@ -16,21 +16,23 @@ export function ScenarioSwitcher({ value, onChange }: ScenarioSwitcherProps) {
           <SquarePlay size={17} aria-hidden="true" />
           Демо <span>прототипа</span>
         </span>
-        <select
-          aria-label="Демонстрационный сценарий"
-          className={styles.select}
-          value={value}
-          onChange={(event) => {
-            const selected = scenarios[event.currentTarget.selectedIndex]
-            if (selected) onChange(selected.id)
-          }}
-        >
-          {scenarios.map(({ id, label }) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <span className={styles.picker}>
+          <select
+            aria-label="Демонстрационный сценарий"
+            className={styles.select}
+            value={value}
+            onChange={(event) => {
+              const selected = scenarios[event.currentTarget.selectedIndex]
+              if (selected) onChange(selected.id)
+            }}
+          >
+            {scenarios.map(({ id, label }) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </span>
       </label>
     </nav>
   )

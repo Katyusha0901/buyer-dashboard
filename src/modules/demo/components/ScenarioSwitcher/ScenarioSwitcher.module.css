@@ -24,20 +24,39 @@
   margin-right: 4px;
 }
 
-.select {
+.picker {
+  /* Сохраняем место для стрелки и зазора при расчёте ширины по тексту. */
+  --arrow-space: 20px;
   min-width: 0;
+  padding-inline-end: var(--arrow-space);
+}
+
+.select {
+  appearance: none;
+  width: calc(100% + var(--arrow-space));
   min-height: 36px;
   padding-inline: var(--s2);
   border: 1px solid var(--demo-border);
   border-radius: var(--control-radius);
-  background: var(--demo-control);
+  background-color: var(--demo-control);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-position: right center;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
 }
 
 .select:hover {
-  background: var(--demo-border);
+  background-color: var(--demo-border);
+}
+
+@media (forced-colors: active) {
+  .select {
+    appearance: auto;
+    background-image: none;
+  }
 }
 
 @media (max-width: 740px) {
@@ -45,7 +64,7 @@
     gap: var(--s1);
   }
 
-  .select {
+  .picker {
     flex: 1;
   }
 }
@@ -65,9 +84,5 @@
   .caption svg,
   .caption span {
     display: none;
-  }
-
-  .select {
-    padding-inline: var(--s1);
   }
 }
