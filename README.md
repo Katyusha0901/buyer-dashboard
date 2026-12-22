@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Откройте адрес из терминала, обычно [http://localhost:5173](http://localhost:5173). Для остановки сервера нажмите Ctrl+C.
+Откройте адрес из терминала, обычно [http://localhost:5173/buyer-dashboard/](http://localhost:5173/buyer-dashboard/). Для остановки сервера нажмите Ctrl+C.
 
 ### Проверки и сборка
 
@@ -75,12 +75,18 @@ CSS Modules изолируют стили компонентов. Grid и Flexbo
 
 Сводка суммирует `lineTotalKopecks` всех подобранных строк до применения фильтра. Целые копейки позволяют складывать суммы без округления дробных рублей. Для показа `Intl.NumberFormat` форматирует рубли по правилам `ru-RU`. В исходной заявке 13 178 600 копеек дают 131 786 ₽. Позиция № 10 пока не входит ни в сумму, ни в счёт.
 
-## План публикации на Vercel
+## Публикация на GitHub Pages
 
-1. Разместить проверенную версию в ветке `main` на GitHub и открыть проверяющему доступ к исходникам.
-2. [Импортировать репозиторий в Vercel](https://vercel.com/docs/git). Выбрать `main` для production, корень репозитория с `package.json` в качестве корневого каталога и пресет Vite.
-3. В [настройках сборки](https://vercel.com/docs/builds/configure-a-build) указать установку `npm ci`, сборку `npm run build` и выходной каталог `dist`. Запустить публикацию.
-4. Открыть постоянный HTTPS-адрес приложения в приватном окне без входа в аккаунт. Проверить загрузку заявки, переключение сценариев и скачивание PDF. Проверить также доступ к корню репозитория на GitHub.
+После первого успешного запуска ожидаемый адрес кабинета — [https://katyusha0901.github.io/buyer-dashboard/](https://katyusha0901.github.io/buyer-dashboard/).
+
+1. В [настройках Pages репозитория](https://github.com/Katyusha0901/buyer-dashboard/settings/pages) откройте **Build and deployment → Source** и выберите **GitHub Actions**. [Инструкция GitHub по выбору источника](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+2. Убедитесь, что в коммит входят [workflow](.github/workflows/deploy.yml), [конфигурация Vite](vite.config.ts), исходники, `package-lock.json` и папка `public/`. Отправьте изменения в `main` командой `git push origin main`. Каталог `dist/` создаётся на сервере сборки.
+3. В разделе [Actions → Deploy to GitHub Pages](https://github.com/Katyusha0901/buyer-dashboard/actions/workflows/deploy.yml) дождитесь успешного завершения заданий `build` и `deploy`. Задание `build` устанавливает зависимости через `npm ci` на Node.js 24, выполняет `npm run build` и загружает содержимое `dist/` как артефакт. Задание `deploy` публикует его на GitHub Pages.
+4. Откройте адрес из задания `deploy` в приватном окне. Проверьте загрузку заявки № 853933, переключение сценариев и скачивание `invoice-demo.pdf` в частичном предложении.
+
+Каждый push в `main` запускает публикацию автоматически. Для [ручного запуска](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) откройте тот же workflow, нажмите **Run workflow**, выберите ветку `main` и подтвердите запуск. Кнопка доступна после появления файла workflow в ветке по умолчанию.
+
+[Базовый путь Vite](https://vite.dev/guide/static-deploy.html#github-pages) совпадает с именем репозитория — `/buyer-dashboard/`. Для скриптов, стилей и логотипа Vite добавляет префикс при сборке. Для запроса JSON и ссылки на PDF приложение использует `import.meta.env.BASE_URL`. При переименовании репозитория обновите `base` в `vite.config.ts` и адрес сайта.
 
 ## Ограничения и использование AI
 
