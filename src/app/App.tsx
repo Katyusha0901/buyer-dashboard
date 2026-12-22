@@ -8,6 +8,7 @@ import {
 import {
   calculateOrderSummary,
   OrderHeader,
+  OrderItems,
   OrderProgress,
   OrderSkeleton,
   OrderSummary,
@@ -41,6 +42,7 @@ export function App() {
                     paymentStatus={order.paymentStatus}
                     invoice={order.invoice}
                   />
+                  <OrderItems key={scenario} items={order.items} summary={summary} />
                 </div>
               </div>
             )}

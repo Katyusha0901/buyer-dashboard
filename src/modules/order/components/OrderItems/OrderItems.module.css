@@ -1,0 +1,274 @@
+.list {
+  container: items / inline-size;
+  min-width: 0;
+  overflow: clip;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tools,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  padding: var(--pad);
+}
+
+.tools h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: var(--border);
+  background: var(--background);
+  border-radius: 12px;
+}
+
+.filters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-height: 36px;
+  padding: 0 var(--s2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  color: var(--primary-hover);
+  background: var(--primary-soft);
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.filters button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.filters span {
+  display: grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  font-size: 12px;
+  border-radius: 7px;
+  background: var(--line);
+  color: var(--muted);
+}
+
+.filters [aria-pressed='true'] span {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.table {
+  --offer-indent: 36px;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: var(--s3) var(--s1);
+  vertical-align: top;
+  border-top: var(--border);
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  vertical-align: middle;
+  padding-block: var(--s2);
+  background: var(--background);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.table th small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.table tr > :first-child {
+  width: 5%;
+  padding-left: var(--pad);
+  padding-right: 0;
+  color: var(--muted);
+}
+
+.table tr > :last-child {
+  width: 16%;
+  padding-right: var(--pad);
+}
+
+.request {
+  width: 22%;
+}
+
+.table .offer {
+  padding-left: var(--offer-indent);
+}
+
+.offer span:last-child,
+.cards {
+  display: none;
+}
+
+.table .money,
+.table .quantity {
+  width: 10%;
+  text-align: right;
+}
+
+.table .quantity {
+  width: 8%;
+}
+
+.footer {
+  padding-block: var(--s3);
+  gap: var(--s1);
+  border-top: var(--border);
+  color: var(--muted);
+}
+
+.footer strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.empty {
+  padding: var(--s5);
+  text-align: center;
+  border-top: var(--border);
+  color: var(--muted);
+}
+
+@container items (max-width: 930px) {
+  .table tr > :first-child {
+    padding-left: var(--s3);
+  }
+
+  .table tr > :last-child {
+    width: 15%;
+    padding-right: var(--s3);
+  }
+
+  .table .money {
+    width: 11%;
+  }
+}
+
+@container items (max-width: 825px) {
+  .request,
+  .offer span:first-child {
+    display: none;
+  }
+
+  .offer span:last-child {
+    display: inline;
+  }
+
+  .table {
+    --offer-indent: var(--s1);
+  }
+
+  .table tr > :first-child {
+    width: 40px;
+  }
+
+  .table tr > :last-child {
+    width: 124px;
+  }
+
+  .table .quantity {
+    width: 70px;
+  }
+
+  .table .money {
+    width: 90px;
+  }
+}
+
+@container items (max-width: 655px) {
+  .table {
+    display: none;
+  }
+
+  .tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s2);
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 2px;
+  }
+
+  .filters button {
+    min-height: 38px;
+    padding-inline: 4px;
+    gap: 6px;
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--s2);
+    padding: 0 var(--s2) var(--s2);
+  }
+}
+
+@container items (max-width: 620px) {
+  .tools h2 {
+    font-size: 20px;
+  }
+}
+
+@container items (max-width: 375px) {
+  .tools {
+    padding-inline: var(--s2);
+  }
+
+  .filters button {
+    font-size: 12px;
+    gap: 3px;
+  }
+
+  .filters span {
+    font-size: 11px;
+    min-width: 16px;
+    padding: 0 3px;
+  }
+}
+
+@container items (max-width: 320px) {
+  .filters button {
+    flex-direction: column;
+    gap: 0;
+    padding-block: 4px;
+  }
+}
